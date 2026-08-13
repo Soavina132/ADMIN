@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://gdjygqvlnbxpkyrplkvz.supabase.co'
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_fqh2sZilVuGn0fNx2WEqoA_oZgvRa83'
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://gifwfjgciwbsottztzoc.supabase.co'
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_Q4ZTIi8sWNIF-dYvc2U-Dw_9w7MWB_C'
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
