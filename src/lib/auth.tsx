@@ -5,8 +5,8 @@ type AuthCtx = {
   user: any | null
   profile: Profile | null
   loading: boolean
-  signIn: (phone: string, password: string) => Promise<void>
-  signUp: (phone: string, password: string, pseudo: string) => Promise<void>
+  signIn: (email: string, password: string) => Promise<void>
+  signUp: (email: string, password: string, pseudo: string) => Promise<void>
   signOut: () => Promise<void>
   refreshProfile: () => Promise<void>
 }
@@ -39,14 +39,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe()
   }, [])
 
-  const signIn = async (phone: string, password: string) => {
-    const email = phone.includes('@') ? phone : `${phone.replace(/\D/g, '')}@lalao.mada`
+  const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw error
   }
 
-  const signUp = async (phone: string, password: string, pseudo: string) => {
-    const email = phone.includes('@') ? phone : `${phone.replace(/\D/g, '')}@lalao.mada`
+  const signUp = async (email: string, password: string, pseudo: string) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
